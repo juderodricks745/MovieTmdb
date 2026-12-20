@@ -16,9 +16,6 @@ data class MovieCredit(
 @Serializable
 data class CastItem(
 
-    @SerialName("character")
-    val character: String = "",
-
     @SerialName("name")
     val name: String = "",
 

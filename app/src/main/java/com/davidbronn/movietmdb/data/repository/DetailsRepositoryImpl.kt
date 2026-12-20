@@ -8,10 +8,10 @@ import com.davidbronn.movietmdb.domain.model.CastItemModel
 import com.davidbronn.movietmdb.domain.model.DetailsModel
 import com.davidbronn.movietmdb.domain.qualifier.IoDispatcher
 import com.davidbronn.movietmdb.domain.repository.DetailsRepository
-import com.davidbronn.movietmdb.utils.extensions.mapItems
-import com.davidbronn.movietmdb.utils.extensions.safeApiCall
-import com.davidbronn.movietmdb.utils.misc.Mapper
-import com.davidbronn.movietmdb.utils.misc.Resource
+import com.davidbronn.movietmdb.domain.extension.mapItems
+import com.davidbronn.movietmdb.data.remote.safeApiCall
+import com.davidbronn.movietmdb.domain.mapper.Mapper
+import com.davidbronn.movietmdb.domain.model.Resource
 import kotlinx.coroutines.CoroutineDispatcher
 import javax.inject.Inject
 

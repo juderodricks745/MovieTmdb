@@ -2,7 +2,7 @@ package com.davidbronn.movietmdb.data.mapper
 
 import com.davidbronn.movietmdb.data.model.PersonResponse
 import com.davidbronn.movietmdb.domain.model.PersonModel
-import com.davidbronn.movietmdb.utils.misc.Mapper
+import com.davidbronn.movietmdb.domain.mapper.Mapper
 import javax.inject.Inject
 
 class PersonMapper @Inject constructor() : Mapper<PersonResponse, PersonModel> {

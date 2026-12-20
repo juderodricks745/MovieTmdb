@@ -2,7 +2,7 @@ package com.davidbronn.movietmdb.data.mapper
 
 import com.davidbronn.movietmdb.data.model.CastItem
 import com.davidbronn.movietmdb.domain.model.CastItemModel
-import com.davidbronn.movietmdb.utils.misc.Mapper
+import com.davidbronn.movietmdb.domain.mapper.Mapper
 import javax.inject.Inject
 
 class MovieCastMapper @Inject constructor() : Mapper<CastItem, CastItemModel> {

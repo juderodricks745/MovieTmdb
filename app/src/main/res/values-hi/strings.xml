@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast">कास्ट</string>
+    <string name="retry">पुनः प्रयास करें</string>
+    <string name="app_name">पर्सनल IMDB</string>
+    <string name="lbl_synopsis">सारांश</string>
+    <string name="similar_movies">मिलती-जुलती फिल्में</string>
+    <string name="biography">जीवनी</string>
+    <string name="lbl_search_movies">फिल्में खोजें</string>
+    <string name="lbl_scroll_to_top">शीर्ष पर जाएं</string>
+    <string name="lbl_theme">थीम</string>
+    <string name="lbl_language">भाषा</string>
+    <string name="language_dialog_title">भाषा चुनें</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_marathi">मराठी</string>
+    <string name="lang_urdu">اردو</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_arabic">العربية</string>
+</resources>

@@ -2,8 +2,9 @@ package com.davidbronn.movietmdb.domain.pagingsource
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.davidbronn.movietmdb.data.mapper.MovieMapper
+import com.davidbronn.movietmdb.data.model.ResultsItemResponse
 import com.davidbronn.movietmdb.domain.api.MoviesApi
+import com.davidbronn.movietmdb.domain.mapper.Mapper
 import com.davidbronn.movietmdb.domain.model.ItemModel
 import io.ktor.client.plugins.*
 import java.io.IOException
@@ -14,7 +15,8 @@ import java.io.IOException
 
 class MoviesPagingSource(
     private val moviesApi: MoviesApi,
-    private val movieMapper: MovieMapper
+    private val movieMapper: Mapper<ResultsItemResponse, ItemModel>,
+    private val onPageLoaded: (page: Int) -> Unit = {}
 ) : PagingSource<Int, ItemModel>() {
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, ItemModel> {
@@ -23,10 +25,11 @@ class MoviesPagingSource(
             val response = moviesApi.fetchPopularMoviesAsync(pageNumber)
             val results = response.results
             val movieResults = results.filter { it.posterPath != null }.map { movieMapper.map(it) }
+            onPageLoaded(pageNumber)
             LoadResult.Page(
                 data = movieResults,
                 prevKey = null,
-                nextKey = if (results.isEmpty()) null else pageNumber + 1
+                nextKey = if (pageNumber >= response.totalPages) null else pageNumber + 1
             )
         } catch (exception: IOException) {
             LoadResult.Error(exception)
@@ -38,6 +41,9 @@ class MoviesPagingSource(
     }
 
     override fun getRefreshKey(state: PagingState<Int, ItemModel>): Int? {
-        return state.anchorPosition
+        return state.anchorPosition?.let { anchor ->
+            state.closestPageToPosition(anchor)?.prevKey?.plus(1)
+                ?: state.closestPageToPosition(anchor)?.nextKey?.minus(1)
+        }
     }
 }

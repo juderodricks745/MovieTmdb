@@ -17,4 +17,10 @@ class MoviesApiImpl @Inject constructor(
             parameter("page", pageNumber)
         }.body()
     }
+
+    override suspend fun searchMovies(query: String): MovieItemResponse {
+        return httpClient.get("${baseUrl}search/movie") {
+            parameter("query", query)
+        }.body()
+    }
 }

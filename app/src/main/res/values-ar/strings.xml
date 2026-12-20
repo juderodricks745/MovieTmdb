@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast">طاقم العمل</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="app_name">IMDB الشخصي</string>
+    <string name="lbl_synopsis">ملخص القصة</string>
+    <string name="similar_movies">أفلام مشابهة</string>
+    <string name="biography">السيرة الذاتية</string>
+    <string name="lbl_search_movies">البحث عن أفلام</string>
+    <string name="lbl_scroll_to_top">العودة إلى الأعلى</string>
+    <string name="lbl_theme">المظهر</string>
+    <string name="lbl_language">اللغة</string>
+    <string name="language_dialog_title">اختر اللغة</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_marathi">मराठी</string>
+    <string name="lang_urdu">اردو</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_arabic">العربية</string>
+</resources>

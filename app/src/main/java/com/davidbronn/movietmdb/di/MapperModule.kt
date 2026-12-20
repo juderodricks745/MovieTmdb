@@ -9,7 +9,7 @@ import com.davidbronn.movietmdb.domain.model.CastItemModel
 import com.davidbronn.movietmdb.domain.model.DetailsModel
 import com.davidbronn.movietmdb.domain.model.ItemModel
 import com.davidbronn.movietmdb.domain.model.PersonModel
-import com.davidbronn.movietmdb.utils.misc.Mapper
+import com.davidbronn.movietmdb.domain.mapper.Mapper
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

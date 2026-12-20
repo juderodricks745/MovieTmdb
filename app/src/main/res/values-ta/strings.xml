@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast">நடிகர்கள்</string>
+    <string name="retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="app_name">தனிப்பட்ட IMDB</string>
+    <string name="lbl_synopsis">சுருக்கம்</string>
+    <string name="similar_movies">ஒத்த திரைப்படங்கள்</string>
+    <string name="biography">வாழ்க்கை வரலாறு</string>
+    <string name="lbl_search_movies">திரைப்படங்களைத் தேடுங்கள்</string>
+    <string name="lbl_scroll_to_top">மேலே செல்லவும்</string>
+    <string name="lbl_theme">தீம்</string>
+    <string name="lbl_language">மொழி</string>
+    <string name="language_dialog_title">மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_marathi">मराठी</string>
+    <string name="lang_urdu">اردو</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_arabic">العربية</string>
+</resources>

@@ -5,9 +5,9 @@ import com.davidbronn.movietmdb.domain.api.PersonApi
 import com.davidbronn.movietmdb.domain.model.PersonModel
 import com.davidbronn.movietmdb.domain.qualifier.IoDispatcher
 import com.davidbronn.movietmdb.domain.repository.PersonRepository
-import com.davidbronn.movietmdb.utils.extensions.safeApiCall
-import com.davidbronn.movietmdb.utils.misc.Mapper
-import com.davidbronn.movietmdb.utils.misc.Resource
+import com.davidbronn.movietmdb.data.remote.safeApiCall
+import com.davidbronn.movietmdb.domain.mapper.Mapper
+import com.davidbronn.movietmdb.domain.model.Resource
 import kotlinx.coroutines.CoroutineDispatcher
 import javax.inject.Inject
 

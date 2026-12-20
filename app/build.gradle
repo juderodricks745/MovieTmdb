@@ -2,23 +2,22 @@ plugins {
     id 'com.android.application'
     id 'kotlin-android'
     id 'kotlin-kapt'
-    id 'kotlin-parcelize'
     id 'kotlinx-serialization'
     id 'dagger.hilt.android.plugin'
-    id 'androidx.navigation.safeargs.kotlin'
 }
 
 // Read me for better understanding of the code
 // https://developer.android.com/build/migrate-to-ksp#groovy
 
 android {
+    namespace "com.davidbronn.movietmdb"
     compileSdk 35
     defaultConfig {
-        namespace "com.davidbronn.movietmdb"
         minSdk 24
         targetSdk 35
         versionCode 1
         versionName "1.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         Properties properties = new Properties()
         properties.load(project.rootProject.file('movie.properties').newDataInputStream())
@@ -26,8 +25,6 @@ android {
 
         buildConfigField "String", "BASE_URL", "\"https://api.themoviedb.org/3/\""
         buildConfigField("String", "MOVIE_API_KEY", "\"$apiKey\"")
-
-        testInstrumentationRunner "com.davidbronn.movietmdb.MovieTmdbTestRunner"
     }
 
     buildTypes {
@@ -44,8 +41,11 @@ android {
         jvmTarget = '17'
     }
     buildFeatures {
-        dataBinding = true
         buildConfig = true
+        compose = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion libs.versions.composeCompiler.get()
     }
 }
 
@@ -53,16 +53,24 @@ dependencies {
     // Google Dependencies
     implementation libs.androidx.core.ktx
     implementation libs.androidx.appcompat
-    implementation libs.androidx.fragment.ktx
     implementation libs.material
-    implementation libs.androidx.constraintlayout
+
+    // Compose Dependencies
+    implementation libs.androidx.activity.compose
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.compose.ui
+    implementation libs.androidx.compose.ui.graphics
+    implementation libs.androidx.compose.ui.tooling.preview
+    implementation libs.androidx.compose.material3
+    implementation libs.androidx.lifecycle.viewmodel.compose
+    implementation libs.androidx.hilt.navigation.compose
+    implementation libs.coil.compose
 
     // Coroutines Dependencies
     implementation libs.kotlinx.coroutines.core
     implementation libs.kotlinx.coroutines.android
 
     // Lifecycle
-    implementation libs.androidx.lifecycle.extensions
     implementation libs.androidx.lifecycle.runtime.ktx
     implementation libs.lifecycle.viewmodel.ktx
 
@@ -80,41 +88,27 @@ dependencies {
 
     // Paging Dependencies
     implementation libs.androidx.paging.runtime.ktx
-    testImplementation libs.androidx.paging.testing
-
-    // Glide
-    implementation libs.glide
-    kapt libs.glide.compiler
-
-    // Palette
-    implementation libs.androidx.palette.ktx
+    implementation libs.androidx.paging.compose
 
     // Navigation Components
-    implementation libs.androidx.navigation.ui.ktx
-    implementation libs.androidx.navigation.fragment.ktx
+    implementation libs.androidx.navigation.compose
 
     // Timber
     implementation libs.timber
 
-    // Testing
-    testImplementation libs.junit
-    testImplementation libs.mockito.core
-    testImplementation libs.mockito.kotlin
+    // DataStore
+    implementation libs.androidx.datastore.preferences
+
+    // Testing Dependencies
     testImplementation libs.kotlinx.coroutines.test
     testImplementation libs.androidx.core.testing
     testImplementation libs.turbine
-
-    // Android Instrumentation Testing
-    androidTestImplementation libs.androidx.test.runner
-    androidTestImplementation libs.androidx.test.rules
+    androidTestImplementation platform(libs.androidx.compose.bom)
+    androidTestImplementation libs.androidx.compose.ui.test.junit4
+    debugImplementation libs.androidx.compose.ui.test.manifest
     androidTestImplementation libs.androidx.test.ext.junit
     androidTestImplementation libs.androidx.test.espresso.core
-    androidTestImplementation libs.androidx.test.espresso.contrib
-    androidTestImplementation libs.androidx.test.espresso.intents
-    androidTestImplementation libs.androidx.fragment.testing
-    androidTestImplementation libs.hilt.android.testing
-    androidTestImplementation libs.mockito.core
-    androidTestImplementation libs.mockito.kotlin
-    kaptAndroidTest libs.dagger.hilt.android.compiler
-
+    androidTestImplementation libs.androidx.test.runner
+    androidTestImplementation libs.androidx.test.rules
+    androidTestImplementation libs.androidx.paging.testing
 }

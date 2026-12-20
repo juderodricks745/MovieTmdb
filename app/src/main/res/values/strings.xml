@@ -11,7 +11,15 @@
     <string name="biography">Biography</string>
     <string name="lbl_search_movies">Search Movies</string>
     <string name="lbl_scroll_to_top">Scroll to top</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="lbl_theme">Theme</string>
+    <string name="lbl_language">Language</string>
+    <string name="language_dialog_title">Select Language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी (Hindi)</string>
+    <string name="lang_marathi">मराठी (Marathi)</string>
+    <string name="lang_urdu">اردو (Urdu)</string>
+    <string name="lang_tamil">தமிழ் (Tamil)</string>
+    <string name="lang_german">Deutsch (German)</string>
+    <string name="lang_korean">한국어 (Korean)</string>
+    <string name="lang_arabic">العربية (Arabic)</string>
 </resources>

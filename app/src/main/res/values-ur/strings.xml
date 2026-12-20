@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast">کاسٹ</string>
+    <string name="retry">دوبارہ کوشش کریں</string>
+    <string name="app_name">پرسنل IMDB</string>
+    <string name="lbl_synopsis">خلاصہ</string>
+    <string name="similar_movies">ملتی جلتی فلمیں</string>
+    <string name="biography">سوانح عمری</string>
+    <string name="lbl_search_movies">فلمیں تلاش کریں</string>
+    <string name="lbl_scroll_to_top">اوپر جائیں</string>
+    <string name="lbl_theme">تھیم</string>
+    <string name="lbl_language">زبان</string>
+    <string name="language_dialog_title">زبان منتخب کریں</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_marathi">मराठी</string>
+    <string name="lang_urdu">اردو</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_arabic">العربية</string>
+</resources>

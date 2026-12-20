@@ -8,4 +8,5 @@ import com.davidbronn.movietmdb.data.model.MovieItemResponse
 interface MoviesApi {
 
     suspend fun fetchPopularMoviesAsync(pageNumber: Int): MovieItemResponse
+    suspend fun searchMovies(query: String): MovieItemResponse
 }

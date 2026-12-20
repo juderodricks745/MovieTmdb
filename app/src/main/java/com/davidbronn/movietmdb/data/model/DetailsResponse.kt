@@ -7,36 +7,33 @@ import kotlinx.serialization.Serializable
 data class DetailsResponse(
 
     @SerialName("title")
-    var title: String = "",
+    val title: String = "",
 
     @SerialName("backdrop_path")
-    var backdropPath: String = "",
+    val backdropPath: String = "",
 
     @SerialName("genres")
-    var genres: List<GenresItem> = emptyList(),
+    val genres: List<GenresItem> = emptyList(),
 
     @SerialName("id")
-    var id: Int = -1,
+    val id: Int = -1,
 
     @SerialName("overview")
-    var overview: String = "",
+    val overview: String = "",
 
     @SerialName("runtime")
-    var runtime: Int = 0,
-
-    @SerialName("poster_path")
-    var posterPath: String = "",
+    val runtime: Int = 0,
 
     @SerialName("release_date")
-    var releaseDate: String = "",
+    val releaseDate: String = "",
 
     @SerialName("tagline")
-    var tagline: String = "",
+    val tagline: String = "",
 )
 
 @Serializable
 data class GenresItem(
 
     @SerialName("name")
-    var name: String = ""
+    val name: String = ""
 )

@@ -9,7 +9,6 @@ buildscript {
         classpath libs.kotlin.gradle.plugin
         classpath libs.kotlinx.serialization.plugin
         classpath libs.dagger.hilt.android.plugin
-        classpath libs.androidx.navigation.safeargs
     }
 }
 

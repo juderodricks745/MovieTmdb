@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast">कलाकार</string>
+    <string name="retry">पुन्हा प्रयत्न करा</string>
+    <string name="app_name">पर्सनल IMDB</string>
+    <string name="lbl_synopsis">सारांश</string>
+    <string name="similar_movies">तत्सम चित्रपट</string>
+    <string name="biography">चरित्र</string>
+    <string name="lbl_search_movies">चित्रपट शोधा</string>
+    <string name="lbl_scroll_to_top">वर जा</string>
+    <string name="lbl_theme">थीम</string>
+    <string name="lbl_language">भाषा</string>
+    <string name="language_dialog_title">भाषा निवडा</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_marathi">मराठी</string>
+    <string name="lang_urdu">اردو</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_arabic">العربية</string>
+</resources>

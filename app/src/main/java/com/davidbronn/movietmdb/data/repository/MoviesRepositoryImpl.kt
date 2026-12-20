@@ -3,9 +3,11 @@ package com.davidbronn.movietmdb.data.repository
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
-import com.davidbronn.movietmdb.data.mapper.MovieMapper
+import com.davidbronn.movietmdb.data.model.ResultsItemResponse
 import com.davidbronn.movietmdb.domain.api.MoviesApi
+import com.davidbronn.movietmdb.domain.mapper.Mapper
 import com.davidbronn.movietmdb.domain.model.ItemModel
+import com.davidbronn.movietmdb.domain.model.Resource
 import com.davidbronn.movietmdb.domain.pagingsource.MoviesPagingSource
 import com.davidbronn.movietmdb.domain.repository.MoviesRepository
 import kotlinx.coroutines.flow.Flow
@@ -16,15 +18,26 @@ import javax.inject.Inject
  */
 class MoviesRepositoryImpl @Inject constructor(
     private val moviesApi: MoviesApi,
-    private val movieMapper: MovieMapper
+    private val movieMapper: Mapper<ResultsItemResponse, ItemModel>
 ) :
     MoviesRepository {
 
-    override fun fetchMovies(): Flow<PagingData<ItemModel>> {
+    override fun fetchMovies(initialKey: Int?, onPageLoaded: (Int) -> Unit): Flow<PagingData<ItemModel>> {
         return Pager(
             config = PagingConfig(pageSize = NETWORK_PAGE_SIZE, enablePlaceholders = false),
-            pagingSourceFactory = { MoviesPagingSource(moviesApi, movieMapper) }
+            initialKey = initialKey,
+            pagingSourceFactory = { MoviesPagingSource(moviesApi, movieMapper, onPageLoaded) }
         ).flow
+    }
+
+    override suspend fun searchMovies(query: String): Resource<List<ItemModel>> {
+        return try {
+            val response = moviesApi.searchMovies(query)
+            val items = response.results.map { movieMapper.map(it) }
+            Resource.Success(items)
+        } catch (e: Exception) {
+            Resource.Error(e.localizedMessage ?: "Failed to search movies")
+        }
     }
 
     companion object {

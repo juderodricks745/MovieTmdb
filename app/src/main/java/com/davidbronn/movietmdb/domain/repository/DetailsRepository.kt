@@ -2,7 +2,7 @@ package com.davidbronn.movietmdb.domain.repository
 
 import com.davidbronn.movietmdb.domain.model.CastItemModel
 import com.davidbronn.movietmdb.domain.model.DetailsModel
-import com.davidbronn.movietmdb.utils.misc.Resource
+import com.davidbronn.movietmdb.domain.model.Resource
 
 /**
  * Created by Jude on 12/January/2020

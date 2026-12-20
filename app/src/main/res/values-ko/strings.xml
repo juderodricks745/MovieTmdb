@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast">출연진</string>
+    <string name="retry">다시 시도</string>
+    <string name="app_name">개인 IMDB</string>
+    <string name="lbl_synopsis">시놉시스</string>
+    <string name="similar_movies">유사한 영화</string>
+    <string name="biography">전기</string>
+    <string name="lbl_search_movies">영화 검색</string>
+    <string name="lbl_scroll_to_top">맨 위로 이동</string>
+    <string name="lbl_theme">테마</string>
+    <string name="lbl_language">언어</string>
+    <string name="language_dialog_title">언어 선택</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_marathi">मराठी</string>
+    <string name="lang_urdu">اردو</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_arabic">العربية</string>
+</resources>

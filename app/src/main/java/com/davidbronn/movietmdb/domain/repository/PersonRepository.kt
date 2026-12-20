@@ -1,6 +1,6 @@
 package com.davidbronn.movietmdb.domain.repository
 
-import com.davidbronn.movietmdb.utils.misc.Resource
+import com.davidbronn.movietmdb.domain.model.Resource
 import com.davidbronn.movietmdb.domain.model.PersonModel
 
 /**
