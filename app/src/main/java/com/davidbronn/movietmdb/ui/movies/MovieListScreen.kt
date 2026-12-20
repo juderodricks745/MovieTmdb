@@ -1,5 +1,6 @@
 package com.davidbronn.movietmdb.ui.movies
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +17,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -28,33 +30,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTag
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.paging.LoadState
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.davidbronn.movietmdb.R
-import com.davidbronn.movietmdb.domain.model.ItemModel
-import com.davidbronn.movietmdb.domain.Constants
 import coil.compose.AsyncImage
+import com.davidbronn.movietmdb.R
+import com.davidbronn.movietmdb.domain.Constants
+import com.davidbronn.movietmdb.domain.model.ItemModel
+import com.davidbronn.movietmdb.ui.theme.neobrutalistShadow
 import kotlinx.coroutines.flow.flowOf
 
 @Composable
 fun MovieListScreen(
+    viewModel: MoviesViewModel = hiltViewModel(),
     onMovieClick: (ItemModel) -> Unit = {}
 ) {
-    val viewModel: MoviesViewModel = hiltViewModel()
     val movies = viewModel.moviesFlow.collectAsLazyPagingItems()
 
     MovieListContent(
@@ -105,7 +107,7 @@ private fun MovieListContentPreview() {
 }
 
 @Composable
-private fun MovieGrid(
+fun MovieGrid(
     movies: LazyPagingItems<ItemModel>,
     onMovieClick: (ItemModel) -> Unit,
     modifier: Modifier = Modifier
@@ -160,10 +162,17 @@ fun MovieItem(
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .neobrutalistShadow(
+                shadowColor = MaterialTheme.colorScheme.outline,
+                offsetX = 3.dp,
+                offsetY = 3.dp
+            )
             .clickable { onClick(movie) }
             .semantics { testTag = "movieItem_${movie.id}" },
-        shape = RoundedCornerShape(2.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        shape = RoundedCornerShape(4.dp),
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Box {
             MoviePoster(
@@ -205,7 +214,7 @@ private fun MoviePoster(
         placeholder = painterResource(id = R.drawable.img_movie_placeholder),
         error = painterResource(id = R.drawable.img_movie_placeholder),
         contentScale = ContentScale.Crop,
-        modifier = modifier.clip(RoundedCornerShape(2.dp)),
+        modifier = modifier.clip(RoundedCornerShape(4.dp)),
     )
 }
 
@@ -265,7 +274,12 @@ fun ErrorItem(
             style = MaterialTheme.typography.bodyMedium
         )
         Spacer(modifier = Modifier.height(5.dp))
-        Button(onClick = onRetryClick) {
+        Button(
+            onClick = onRetryClick,
+            shape = RoundedCornerShape(4.dp),
+            border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+        ) {
             Text(text = stringResource(id = R.string.retry))
         }
     }

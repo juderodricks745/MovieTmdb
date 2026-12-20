@@ -9,13 +9,16 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.davidbronn.movietmdb.R
 import com.davidbronn.movietmdb.domain.repository.PreferenceHelper
 import com.davidbronn.movietmdb.ui.components.MovieTopAppBar
+import com.davidbronn.movietmdb.ui.components.NeobrutalistLanguageDialog
 import com.davidbronn.movietmdb.ui.navigation.MovieNavGraph
 import com.davidbronn.movietmdb.ui.navigation.MovieRoutes
 import com.davidbronn.movietmdb.ui.theme.MovieTheme
@@ -34,6 +37,7 @@ class LauncherActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val isDark by preference.getTheme().collectAsState(initial = false)
+            var showLanguageDialog by remember { mutableStateOf(false) }
             val navController = rememberNavController()
             val currentEntry by navController.currentBackStackEntryAsState()
             val currentRoute = currentEntry?.destination?.route
@@ -59,7 +63,7 @@ class LauncherActivity : AppCompatActivity() {
                                 title = title,
                                 canNavigateBack = canNavigateBack,
                                 onNavigateUp = { navController.navigateUp() },
-                                onLanguageClick = { showLanguageDialog() },
+                                onLanguageClick = { showLanguageDialog = true },
                                 onThemeClick = LocalOnThemeChange.current,
                                 onSearchClick = if (currentRoute == MovieRoutes.MOVIE_LIST) {
                                     { navController.navigate(MovieRoutes.search()) }
@@ -71,34 +75,22 @@ class LauncherActivity : AppCompatActivity() {
                             navController = navController,
                             paddingValues = paddingValues
                         )
+
+                        if (showLanguageDialog) {
+                            NeobrutalistLanguageDialog(
+                                onDismiss = { showLanguageDialog = false },
+                                onLanguageSelected = { selectedTag ->
+                                    showLanguageDialog = false
+                                    AppCompatDelegate.setApplicationLocales(
+                                        androidx.core.os.LocaleListCompat.forLanguageTags(selectedTag)
+                                    )
+                                }
+                            )
+                        }
                     }
                 }
             }
         }
-    }
-
-    private fun showLanguageDialog() {
-        val languages = arrayOf(
-            Pair(getString(R.string.lang_english), "en"),
-            Pair(getString(R.string.lang_hindi), "hi"),
-            Pair(getString(R.string.lang_marathi), "mr"),
-            Pair(getString(R.string.lang_urdu), "ur"),
-            Pair(getString(R.string.lang_tamil), "ta"),
-            Pair(getString(R.string.lang_german), "de"),
-            Pair(getString(R.string.lang_korean), "ko"),
-            Pair(getString(R.string.lang_arabic), "ar")
-        )
-        val languageNames = languages.map { it.first }.toTypedArray()
-
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle(R.string.language_dialog_title)
-            .setItems(languageNames) { _, which ->
-                val selectedTag = languages[which].second
-                AppCompatDelegate.setApplicationLocales(
-                    androidx.core.os.LocaleListCompat.forLanguageTags(selectedTag)
-                )
-            }
-            .show()
     }
 
     private fun onThemeChange() {

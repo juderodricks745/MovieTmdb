@@ -1,5 +1,6 @@
 package com.davidbronn.movietmdb.ui.people
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.davidbronn.movietmdb.R
 import com.davidbronn.movietmdb.domain.model.PersonModel
 import com.davidbronn.movietmdb.domain.Constants
+import com.davidbronn.movietmdb.ui.theme.neobrutalistShadow
 import coil.compose.AsyncImage
 
 @Composable
@@ -100,9 +102,16 @@ fun PeopleContent(
                 Card(
                     modifier = Modifier
                         .padding(top = 20.dp)
-                        .size(200.dp),
+                        .size(200.dp)
+                        .neobrutalistShadow(
+                            shadowColor = MaterialTheme.colorScheme.outline,
+                            offsetX = 3.dp,
+                            offsetY = 3.dp
+                        ),
                     shape = CircleShape,
-                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
                     PersonProfileImage(
                         peopleUrl = peopleUrl,

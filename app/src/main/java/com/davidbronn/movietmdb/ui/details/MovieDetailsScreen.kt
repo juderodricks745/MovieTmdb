@@ -1,5 +1,6 @@
 package com.davidbronn.movietmdb.ui.details
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +45,7 @@ import com.davidbronn.movietmdb.R
 import com.davidbronn.movietmdb.domain.model.CastItemModel
 import com.davidbronn.movietmdb.domain.model.DetailsModel
 import com.davidbronn.movietmdb.domain.Constants
+import com.davidbronn.movietmdb.ui.theme.neobrutalistShadow
 import coil.compose.AsyncImage
 
 @Composable
@@ -193,10 +195,16 @@ private fun SectionCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(10.dp),
-        shape = RoundedCornerShape(2.dp),
+            .padding(10.dp)
+            .neobrutalistShadow(
+                shadowColor = MaterialTheme.colorScheme.outline,
+                offsetX = 3.dp,
+                offsetY = 3.dp
+            ),
+        shape = RoundedCornerShape(4.dp),
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column {
             Text(
@@ -241,8 +249,16 @@ private fun CastItem(
         modifier = Modifier
             .width(120.dp)
             .height(160.dp)
+            .neobrutalistShadow(
+                shadowColor = MaterialTheme.colorScheme.outline,
+                offsetX = 3.dp,
+                offsetY = 3.dp
+            )
             .clickable { onClick(item) },
-        shape = RoundedCornerShape(2.dp)
+        shape = RoundedCornerShape(4.dp),
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Box {
             MovieImage(
@@ -302,7 +318,7 @@ private fun MovieImage(
         placeholder = painterResource(id = R.drawable.img_movie_placeholder),
         error = painterResource(id = R.drawable.img_movie_placeholder),
         contentScale = ContentScale.Crop,
-        modifier = modifier.clip(RoundedCornerShape(2.dp)),
+        modifier = modifier.clip(RoundedCornerShape(4.dp)),
     )
 }
 

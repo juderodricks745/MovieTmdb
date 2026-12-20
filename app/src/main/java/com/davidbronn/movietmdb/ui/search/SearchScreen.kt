@@ -1,5 +1,6 @@
 package com.davidbronn.movietmdb.ui.search
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +17,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -45,6 +47,7 @@ import coil.compose.AsyncImage
 import com.davidbronn.movietmdb.R
 import com.davidbronn.movietmdb.domain.Constants
 import com.davidbronn.movietmdb.domain.model.ItemModel
+import com.davidbronn.movietmdb.ui.theme.neobrutalistShadow
 
 @Composable
 fun SearchScreen(
@@ -82,12 +85,20 @@ fun SearchScreenContent(
             onValueChange = onQueryChanged,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(16.dp)
+                .neobrutalistShadow(
+                    shadowColor = MaterialTheme.colorScheme.outline,
+                    offsetX = 3.dp,
+                    offsetY = 3.dp
+                ),
+            shape = RoundedCornerShape(4.dp),
             placeholder = { Text(text = stringResource(id = R.string.lbl_search_movies)) },
             singleLine = true,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedBorderColor = MaterialTheme.colorScheme.outline,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline
             )
         )
 
@@ -129,7 +140,12 @@ fun SearchScreenContent(
                             fontSize = 16.sp
                         )
                         Spacer(modifier = Modifier.height(10.dp))
-                        Button(onClick = onRetry) {
+                        Button(
+                            onClick = onRetry,
+                            shape = RoundedCornerShape(4.dp),
+                            border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                        ) {
                             Text(text = stringResource(id = R.string.retry))
                         }
                     }
@@ -173,9 +189,16 @@ private fun SearchMovieItem(
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .neobrutalistShadow(
+                shadowColor = MaterialTheme.colorScheme.outline,
+                offsetX = 3.dp,
+                offsetY = 3.dp
+            )
             .clickable { onClick(movie) },
-        shape = RoundedCornerShape(2.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        shape = RoundedCornerShape(4.dp),
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Box {
             val imageUrl = remember(movie.posterPath) {
@@ -190,7 +213,7 @@ private fun SearchMovieItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(250.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(4.dp))
             )
             Text(
                 text = movie.title,

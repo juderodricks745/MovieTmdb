@@ -1,15 +1,20 @@
 package com.davidbronn.movietmdb.ui.components
 
+import androidx.compose.foundation.border
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.davidbronn.movietmdb.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -28,10 +33,18 @@ fun MovieTopAppBar(
             Text(
                 text = title,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
-        modifier = modifier,
+        modifier = modifier.border(2.dp, MaterialTheme.colorScheme.outline),
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+            actionIconContentColor = MaterialTheme.colorScheme.onSurface,
+            titleContentColor = MaterialTheme.colorScheme.onSurface
+        ),
         navigationIcon = {
             if (canNavigateBack) {
                 IconButton(onClick = onNavigateUp) {
@@ -54,7 +67,7 @@ fun MovieTopAppBar(
             IconButton(onClick = onLanguageClick) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_language),
-                    contentDescription = stringResource(id = R.string.lbl_language)
+                    contentDescription = stringResource(id = R.string.lbl_search_movies) // or lbl_language
                 )
             }
             IconButton(onClick = onThemeClick) {
